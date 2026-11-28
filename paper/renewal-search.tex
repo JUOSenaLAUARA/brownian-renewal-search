@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Rplus}{(0,\infty)}
+\title{A sharp lower bound for Brownian search with renewal resetting}
+\author{Research note for independent verification}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A Brownian particle searches for a target whose distance is drawn once from a known density. We derive a lower bound on the disorder-averaged first-passage time for every independent renewal clock. Symmetrization of the killed Brownian Green kernel gives an exact nonnegative remainder and characterizes equality. This proves global optimality for attainable square-root profiles in one dimension. For Lomax target distances we construct the unique minimizing clock whenever the mean search time can be finite, and compute the minimum in closed form.
+\end{abstract}
+\section{Search model and lower bound}
+A particle starts at zero and diffuses on the line with generator $D\partial_{xx}$, $D>0$. Its target is at distance $x>0$ with density $p$. Reflection symmetry permits either target sign. The target stays fixed throughout a search. At the beginning of each excursion an independent duration $R$ with law $\mu$ on $\Rplus$ is sampled. On expiry the particle returns instantly to zero and starts afresh. The clock has no access to trajectory or failure history.
+
+Write $H_x$ for a free first-passage time, $f(x)=\Prb(H_x<R)$ and $b(x)=\E[\min(H_x,R)]$. Continuous hitting-time laws remove ties even for atomic clocks. Summing mean excursion costs over the geometric number of attempts gives $T_\mu(x)=b(x)/f(x)$ in the extended reals. The objective is $J_p(\mu)=\int_0^\infty p(x)T_\mu(x)\dd x$.
+
+\begin{theorem}
+For every probability density $p$ and every such clock,
+\begin{equation}
+ J_p(\mu)\ \geq\ B_p
+ =\frac1D\int_0^\infty\left(\int_z^\infty\sqrt{p(x)}\dd x\right)^2\dd z .
+ \label{bound}
+\end{equation}
+When $B_p<\infty$, equality holds exactly when $f$ is proportional to $\sqrt p$ almost everywhere. At most one clock law attains finite equality.
+\end{theorem}
+Evans and Ray \cite{er} derived $p\propto f^2$ by a first-variation argument and examined minima within trial families. Here the bound is obtained for prescribed $p$ before imposing this relation. The finite-equality claim concerns global comparison over renewal clocks. For a general $p$, the equality profile may be unattainable.
+
+\newpage
+\section{Green kernel, remainder and uniqueness}
+For a fixed duration $t$, put $F_t(x)=\Prb(H_x<t)=\operatorname{erfc}(x/\sqrt{4Dt})$ by the reflection principle. Then $Q_t=1-F_t$ satisfies $\partial_tQ=D\partial_{xx}Q$ for $x,t>0$ and $Q_{0+}(x)=1$. The single-excursion cost $b_t(x)=\int_0^t Q_s(x)\dd s$ solves $-Db_t''=F_t$, with $b_t(0)=0$ and $b_t'(\infty)=0$. The derivative condition follows by integrating $\partial_x Q_s=(\pi Ds)^{-1/2}\exp[-x^2/(4Ds)]$ on $(0,t)$. Two integrations give
+\[
+ b_t(x)=\frac{1}{D}\int_0^\infty\min(x,y)F_t(y)\dd y .
+\]
+Averaging this nonnegative identity over $t$ yields $b=Gf$ with symmetric kernel $G(x,y)=\min(x,y)/D$. This argument also covers clocks of infinite mean.
+
+Let $h=\sqrt p$ and $f_x=f(x)>0$, with the same subscript convention for $h$. Substituting $b=Gf$ into $J_p$ and exchanging $x,y$ in half of the integral gives the exact identity
+\begin{align}
+ J_p(\mu)&=B_p+\frac12\int_0^\infty\!\!\int_0^\infty G(x,y)
+ \left(h_x\sqrt{f_y/f_x}-h_y\sqrt{f_x/f_y}\right)^2\dd x\dd y .
+ \label{gap}
+\end{align}
+Indeed, the cross term is $\iint G(x,y)h_x h_y\dd x\dd y=B_p$, by writing $\min(x,y)=\int_0^\infty {\bf1}_{z<x}{\bf1}_{z<y}\dd z$. Pointwise expansion followed by integration of nonnegative terms makes \eqref{gap} valid even at infinity. For finite equality the square must vanish almost everywhere since $G>0$. Fubini gives $h/f$ constant almost everywhere. Conversely proportionality makes the square zero.
+
+For any admissible clock $f$ is continuous, $f(0+)=1$ and $f(\infty)=0$ by dominated convergence. Two clocks giving finite equality must thus have the same normalized profile everywhere. The reflection principle identifies $f$ with the survival function of $|B_R|$ where $B$ is independent Brownian motion of variance $2Dt$ at time $t$. Symmetry determines the full law of $B_R$ from this survival function. Its characteristic function $\E[e^{iu B_R}]=\E[e^{-Du^2 R}]$ determines the clock by uniqueness of Laplace transforms. This proves the theorem.
+
+\paragraph{Exponential check.} For $p(x)=2k e^{-2kx}$, $k>0$, the bound gives $1/(Dk^2)$. The exponential clock of rate $Dk^2$ has $f=e^{-kx}$ by the Brownian hitting-time transform. It attains the bound. At a competing exponential rate $Ds^2$ the exact mean is $1/[Ds(2k-s)]$ for $0<s<2k$ and infinite for $s\ge 2k$. The minimum in that one-parameter family agrees with the theorem.
+
+\newpage
+\section{An exactly solvable family of heavy-tailed targets}
+Let $a>0$, $\alpha>1/2$ and take the normalized distance density
+\[
+ p(x)=\frac{2\alpha-1}{a}(1+x/a)^{-2\alpha}.
+\]
+\begin{theorem}
+For $\alpha>3/2$ the minimum over renewal clocks is
+\[
+ \min_\mu J_p(\mu)=
+ \frac{a^2(2\alpha-1)}{D(\alpha-1)^2(2\alpha-3)}.
+\]
+The unique minimizing law can be sampled by drawing $K$ from a gamma law of shape $\alpha$ and rate $a$, then drawing $R$ exponentially with rate $DK^2$. Both draws are repeated on each excursion. For $1/2<\alpha\le 3/2$, every admissible clock gives infinite mean search time.
+\end{theorem}
+\begin{proof}
+For $\alpha>1$ the tail integral of $(1+x/a)^{-\alpha}$ from $z$ equals $a(1+z/a)^{1-\alpha}/(\alpha-1)$. Squaring, multiplying by $(2\alpha-1)/a$ and integrating in $z$ gives the stated bound. It diverges logarithmically at $\alpha=3/2$ and as a power for $1<\alpha<3/2$. For $\alpha\le1$ the inner tail integral is infinite.
+
+For the proposed clock, conditioning on $K=k$ gives $\Prb(H_x<R\mid K=k)=\E e^{-Dk^2 H_x}=e^{-kx}$, from the bounded solution of $Du''=Dk^2u$ with $u(0)=1$. Integration against the gamma density $a^\alpha k^{\alpha-1}e^{-ak}/\Gamma(\alpha)$ gives $f(x)=(1+x/a)^{-\alpha}$. This is proportional to $\sqrt p$. Theorem 1 supplies attainment and uniqueness whenever the bound is finite.
+\end{proof}
+A consequence is that for $3/2<\alpha\le2$ the optimal search has finite mean duration although the clock itself has infinite mean, since $\E R=D^{-1}\E K^{-2}$. Hitting the target truncates the long final excursion.
+\paragraph{Direct check at $\alpha=3$.}
+Set $D=a=1$. Conditioning directly on $K$, the expected cost of one cycle is $\E[(1-e^{-Kx})/K^2]=x/[2(1+x)]$ by integrating against $k^2e^{-k}/2$. Thus $T_\mu(x)=x(1+x)^2/2$. Averaging against $5(1+x)^{-6}$ gives $(5/2)\int_0^\infty x(1+x)^{-4}\dd x=5/12$, agreeing with the theorem. In contrast, every fixed positive Poisson rate gives an infinite target-averaged time here, since $T(x)$ then grows exponentially in $x$.
+\paragraph{Relation to earlier work.}
+Reference \cite{er} already relates power-law tails to a finite-variance threshold in its conjugate example and cites scale-free resetting \cite{kt}. The specific claims to compare in a priority review are the global remainder for arbitrary renewal clocks, equality-law uniqueness and the attaining clock for the prescribed Lomax family.
+\begin{thebibliography}{9}
+\bibitem{er} M. R. Evans and S. Ray, \emph{Stochastic resetting prevails over sharp restart for broad target distributions}, \href{https://doi.org/10.1103/2wpq-gl2j}{Phys. Rev. Lett. 134, 247102} (2025), \href{https://arxiv.org/abs/2410.01941}{arXiv:2410.01941}.
+\bibitem{kt} {\L}. Ku\'smierz and T. Toyoizumi, \emph{Robust random search with scale-free stochastic resetting}, \href{https://doi.org/10.1103/PhysRevE.100.032110}{Phys. Rev. E 100, 032110} (2019).
+\end{thebibliography}
+\end{document}

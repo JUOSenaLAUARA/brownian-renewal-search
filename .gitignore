@@ -1,0 +1,9 @@
+/.idea/
+/.vscode/
+/lean/.lake/
+__pycache__/
+*.aux
+*.log
+*.out
+*.synctex.gz
+/.lake/
